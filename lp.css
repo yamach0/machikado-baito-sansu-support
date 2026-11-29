@@ -164,3 +164,11 @@ footer a { color: var(--muted); }
   .sticky-cta .btn { display: block; text-align: center; }
   footer { padding-bottom: 96px; }
 }
+
+/* 期間限定セール（sale.js が期間中だけ出す） */
+.sale-band { display: block; text-align: center; padding: 10px max(16px, env(safe-area-inset-left, 0px)); background: #c8402f; color: #fff; text-decoration: none; font-size: 15px; line-height: 1.5; }
+.sale-band b { background: #fff; color: #c8402f; border-radius: 99px; padding: 1px 10px; margin-right: 8px; font-size: 13px; }
+.sale-band s { opacity: .8; }
+.sale-band strong { font-size: 1.15em; }
+.sale-tag { display: inline-block; background: #c8402f; color: #fff; border-radius: 99px; padding: 2px 12px; font-size: 13px; font-weight: 700; margin: 4px 0; }
+.price .was { color: var(--muted); font-size: .6em; font-weight: 400; margin-right: 4px; }
