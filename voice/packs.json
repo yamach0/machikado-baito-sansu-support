@@ -6,6 +6,13 @@
       "url": "https://yamach0.github.io/machikado-baito-sansu-support/voice/en-4.zip",
       "size": 48352119,
       "sha256": "4398d61f2daf46afb7cbb7f8451d53d05babb7329caa0d62a18b5382c583d0c6"
+    },
+    {
+      "lang": "es",
+      "version": 1,
+      "url": "https://yamach0.github.io/machikado-baito-sansu-support/voice/es-1.zip",
+      "size": 53722466,
+      "sha256": "8e55616fedc517727ebb95f8b06dcbb79580db54a10d017eec5eade30a2d4c90"
     }
   ]
 }
