@@ -35,7 +35,7 @@
     stopVoice(); muteVideo();
     cur = { box: box, img: img, c: c };
     new Image().src = src(c, 'talk'); new Image().src = src(c, 'happy');
-    audio = new Audio(VO + file + '.m4a');
+    audio = new Audio(VO + file + '.mp3');
     var open = false, me = cur;
     box.classList.add('playing');
     flap = setInterval(function () { open = !open; img.src = src(c, open ? 'talk' : ''); }, 150);
