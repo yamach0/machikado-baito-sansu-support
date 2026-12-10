@@ -1,6 +1,13 @@
 {
   "packs": [
     {
+      "lang": "ja",
+      "version": 1,
+      "url": "https://yamach0.github.io/machikado-baito-sansu-support/voice/ja-1.zip",
+      "size": 55499522,
+      "sha256": "ef1267389d5924ea48ea52189dffb1e9903395780aacb5e392637bf3f1a97d32"
+    },
+    {
       "lang": "en",
       "version": 5,
       "url": "https://yamach0.github.io/machikado-baito-sansu-support/voice/en-5.zip",
