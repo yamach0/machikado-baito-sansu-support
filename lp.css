@@ -27,7 +27,9 @@ a { color: var(--accent); }
 .bar nav a:hover { color: var(--accent); }
 .lang { margin-left: 8px; font-size: .92rem; border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px;
   color: var(--text); text-decoration: none; white-space: nowrap; background: var(--card); }
-@media (max-width: 860px) { .bar nav { display: none; } .lang { margin-left: auto; } }
+@media (max-width: 900px) { .bar nav { display: none; } .bar nav + .lang { margin-left: auto; }
+  .bar .wrap { gap: 8px; } .lang { margin-left: 0; padding: 4px 10px; font-size: .85rem; } }
+@media (max-width: 380px) { .brand { font-size: .88rem; gap: 6px; } .brand img { width: 28px; height: 28px; } }
 
 /* hero */
 .hero { background: linear-gradient(180deg, var(--bg2), var(--bg)); padding: 48px 0 32px; }
