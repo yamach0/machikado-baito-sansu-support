@@ -75,7 +75,7 @@
     <div class="hero-visual">
       <div class="phone tall video">
         <video id="pv" src="video/preview-en.mp4" poster="img/en/poster.webp" width="480" height="1040" autoplay muted loop playsinline preload="metadata" aria-label="Gameplay video"></video>
-        <button type="button" class="sound" id="pv-sound" aria-pressed="false">🔊 Hear the voices</button>
+        <button type="button" class="sound" id="pv-sound" aria-pressed="false" aria-label="Turn video sound on">🔇 Sound on</button>
       </div>
       <div class="cast" aria-hidden="true">
         <img src="img/chars/granny.webp" alt=""><img src="img/chars/beaver.webp" alt=""><img src="img/chars/bear.webp" alt=""><img src="img/chars/hen.webp" alt=""><img src="img/chars/owl.webp" alt=""><img src="img/chars/octopus.webp" alt=""><img src="img/chars/cow.webp" alt=""><img src="img/chars/seagull.webp" alt="">
@@ -290,7 +290,8 @@
     v.muted = !v.muted;
     if (!v.muted) { v.currentTime = 0; v.play(); }
     b.setAttribute('aria-pressed', String(!v.muted));
-    b.textContent = v.muted ? '🔊 Hear the voices' : '🔇 Mute';
+    b.textContent = v.muted ? '🔇 Sound on' : '🔊 Mute';
+    b.setAttribute('aria-label', v.muted ? 'Turn video sound on' : 'Mute video sound');
   });
 })();
 </script>
