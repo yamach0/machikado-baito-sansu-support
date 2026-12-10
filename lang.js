@@ -6,10 +6,12 @@
   try { saved = localStorage.getItem('lang'); } catch (e) {}
   var nav = ((navigator.languages && navigator.languages[0]) || navigator.language || 'ja').toLowerCase();
   var want = saved === 'ja' || saved === 'en' || saved === 'es' ? saved : (nav.indexOf('ja') === 0 ? 'ja' : nav.indexOf('es') === 0 ? 'es' : 'en');
-  // このサイトの中のリンクから来たときは、そのページのまま（例：英語のプライバシーポリシー →「Support」）。
-  // Coming from a link on this site keeps the page as linked (e.g. English privacy policy → "Support").
+  // 言語を選び直すのは日本語のトップ（./）を開いたときだけ。en.html・es.html を直接開いたときや、このサイトの中のリンク・「戻る」で来たときは、そのページのまま。
+  // Only the Japanese top page (./) re-picks the language. Opening en.html / es.html directly, following a link on this site, or going Back keeps the page as is.
   var fromSite = document.referrer.indexOf(location.origin + '/') === 0;
-  if (want !== page && !fromSite) { location.replace((want === 'ja' ? './' : want === 'es' ? 'es.html' : 'en.html') + location.hash); return; }
+  var nav0 = window.performance && performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
+  var back = nav0 && nav0.type === 'back_forward';
+  if (page === 'ja' && want !== page && !fromSite && !back) { location.replace((want === 'ja' ? './' : want === 'es' ? 'es.html' : 'en.html') + location.hash); return; }
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[data-lang]');
     if (a) { try { localStorage.setItem('lang', a.getAttribute('data-lang')); } catch (err) {} }
