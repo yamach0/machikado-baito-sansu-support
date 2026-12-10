@@ -4,9 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>まちかどバイト算数 ｜ 町のお店でアルバイトしながら算数をおぼえるゲーム</title>
-<meta name="description" content="おにぎり屋、駅、ケーキ工房…町の14のお店でアルバイトをしながら、たし算から分数・速さまで小学校の算数を楽しく練習できる iPhone・iPad 向けゲーム。声つき・6つの言葉・広告なし。">
+<meta name="description" content="おにぎり屋、駅、ケーキ工房…町の14のお店でアルバイトをしながら、たし算から分数・速さまで小学校の算数を楽しく練習できる iPhone・iPad 向けゲーム。6つの言語で声つき・広告なし。">
 <meta name="robots" content="noindex">
+<link rel="alternate" hreflang="ja" href="https://yamach0.github.io/machikado-baito-sansu-support/">
+<link rel="alternate" hreflang="en" href="https://yamach0.github.io/machikado-baito-sansu-support/en.html">
+<link rel="alternate" hreflang="es" href="https://yamach0.github.io/machikado-baito-sansu-support/es.html">
+<link rel="alternate" hreflang="de" href="https://yamach0.github.io/machikado-baito-sansu-support/de.html">
+<link rel="alternate" hreflang="fr" href="https://yamach0.github.io/machikado-baito-sansu-support/fr.html">
+<link rel="alternate" hreflang="it" href="https://yamach0.github.io/machikado-baito-sansu-support/it.html">
+<link rel="alternate" hreflang="x-default" href="https://yamach0.github.io/machikado-baito-sansu-support/en.html">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
 <meta property="og:title" content="まちかどバイト算数">
 <meta property="og:description" content="町のお店でアルバイトをしながら、小学校の算数をおぼえるゲーム。">
 <meta property="og:image" content="https://yamach0.github.io/machikado-baito-sansu-support/img/og-ja.png">
@@ -20,7 +28,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap">
 <meta name="apple-itunes-app" content="app-id=6820797295">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"MobileApplication","name":"まちかどバイト算数","operatingSystem":"iOS, iPadOS","applicationCategory":"EducationalApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":["ja","en","es","fr","it","de"],"downloadUrl":"https://apps.apple.com/app/id6820797295","image":"https://yamach0.github.io/machikado-baito-sansu-support/app_icon.png"}
+{"@context":"https://schema.org","@type":"MobileApplication","name":"まちかどバイト算数","operatingSystem":"iOS, iPadOS","applicationCategory":"EducationalApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":["ja","en","es","de","fr","it"],"downloadUrl":"https://apps.apple.com/app/id6820797295","image":"https://yamach0.github.io/machikado-baito-sansu-support/app_icon.png"}
 </script>
 <link rel="stylesheet" href="next/next.css">
 </head>
@@ -31,12 +39,21 @@
     <a class="brand" href="#top"><img src="app_icon.png" alt="">まちかどバイト算数</a>
     <nav aria-label="ページ内">
       <a href="#voices">声つき</a>
-      <a href="#langs">6つの言葉</a>
+      <a href="#langs">6つの言語</a>
       <a href="#town">お店と単元</a>
       <a href="#price">料金</a>
       <a href="#faq">よくある質問</a>
     </nav>
-    <a class="lang" href="en.html" hreflang="en">English</a>
+    <label class="lang-pick"><span aria-hidden="true">🌐</span>
+      <select id="lang-select" aria-label="言語 / Language">
+      <option value="./" lang="ja" selected>日本語</option>
+      <option value="en.html" lang="en">English</option>
+      <option value="es.html" lang="es">Español</option>
+      <option value="de.html" lang="de">Deutsch</option>
+      <option value="fr.html" lang="fr">Français</option>
+      <option value="it.html" lang="it">Italiano</option>
+      </select>
+    </label>
   </div>
 </header>
 
@@ -55,13 +72,13 @@
         <a class="store" href="https://apps.apple.com/app/id6820797295"><img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/ja-jp?size=250x83" width="150" height="50" alt="App Storeからダウンロード"></a>
       </div>
       <ul class="chips">
-        <li>🔊 声つき</li><li>🌏 6つの言葉</li><li>📱 縦でも横でも</li><li>🚫 広告なし</li>
+        <li>🌏 6つの言語（声つき）</li><li>📱 縦でも横でも</li><li>🚫 広告なし</li>
       </ul>
     </div>
     <div class="hero-visual">
       <div class="phone tall video">
         <video id="pv" src="video/preview-ja.mp4" poster="img/ja/poster.webp" width="480" height="1040" autoplay muted loop playsinline preload="metadata" aria-label="ゲームの紹介動画"></video>
-        <button type="button" class="sound" id="pv-sound" aria-pressed="false">🔊 声を聞く</button>
+        <button type="button" class="sound" id="pv-sound" aria-pressed="false" aria-label="動画の音を出す">🔇 音を出す</button>
       </div>
     </div>
   </div>
@@ -123,17 +140,17 @@
   <div class="wrap langs-grid">
     <div>
       <p class="kicker reveal">とくちょう 2</p>
-      <h2 class="reveal left">6つの言葉で<br>遊べる。</h2>
-      <p class="reveal">日本語・英語・スペイン語・フランス語・イタリア語・ドイツ語。言葉を切り替えると、キャラクターもその言葉でしゃべります。算数といっしょに、外国語にもふれられます。</p>
-      <div class="langbtns reveal" role="group" aria-label="言葉をえらんで声を聞く">
+      <h2 class="reveal left">6つの言語で<br>遊べる。</h2>
+      <p class="reveal">日本語・英語・スペイン語・ドイツ語・フランス語・イタリア語。「言語 / Language」でいつでも切り替えられ、どの言語でもキャラクターがその言葉でしゃべります。算数といっしょに、外国語にもふれられます。</p>
+      <div class="langbtns reveal" role="group" aria-label="言語をえらんで声を聞く">
         <button type="button" data-l="ja" aria-pressed="true">日本語</button>
         <button type="button" data-l="en">English</button>
         <button type="button" data-l="es">Español</button>
+        <button type="button" data-l="de">Deutsch</button>
         <button type="button" data-l="fr">Français</button>
         <button type="button" data-l="it">Italiano</button>
-        <button type="button" data-l="de">Deutsch</button>
       </div>
-      <p class="hint reveal">ボタンを押すと、おばあさんがその言葉でしゃべります。</p>
+      <p class="hint reveal">ボタンを押すと、おばあさんがその言語でしゃべります。</p>
     </div>
     <div class="lang-stage reveal">
       <span class="bubble big" id="lang-bubble">お<ruby>疲<rt>つか</rt></ruby>れさん。<ruby>全部<rt>ぜんぶ</rt></ruby><ruby>正解<rt>せいかい</rt></ruby>！すごいね！</span>
@@ -161,25 +178,32 @@
   <div class="wrap">
     <p class="kicker reveal">学べる内容</p>
     <h2 class="reveal">14のお店で、<br class="sp">14の単元。</h2>
-    <p class="sub reveal">おにぎり屋のたし算から始まり、お店が進むごとに単元も先へ。最後の空港で総まとめに挑戦します。</p>
+    <p class="sub reveal">ゲームの町は、電車や車が走る一本の通り。おにぎり屋のたし算から始まり、お店が進むごとに単元も先へ。最後の空港で総まとめに挑戦します。</p>
   </div>
-  <div class="street" tabindex="0" aria-label="お店と単元の一覧（横にスクロールできます）">
-    <ul class="street-track">
-      <li><img src="next/shops/onigiri.webp" alt="" loading="lazy"><img class="mgr" src="next/chars/granny.webp" alt="" loading="lazy"><b>おにぎり屋</b><span>たし算</span><em class="free">無料</em></li>
-      <li><img src="next/shops/warehouse.webp" alt="" loading="lazy"><img class="mgr" src="next/chars/beaver.webp" alt="" loading="lazy"><b>倉庫</b><span>ひき算</span><em class="free">無料</em></li>
-      <li><img src="next/shops/flower.webp" alt="" loading="lazy"><img class="mgr" src="next/chars/bear.webp" alt="" loading="lazy"><b>花屋</b><span>かけ算（九九）</span><em class="free">無料</em></li>
-      <li><img src="next/shops/bakery.webp" alt="" loading="lazy"><img class="mgr" src="next/chars/hen.webp" alt="" loading="lazy"><b>パン屋</b><span>わり算</span><em class="free">無料</em></li>
-      <li><img src="next/shops/station.webp" alt="" loading="lazy"><img class="mgr" src="next/chars/owl.webp" alt="" loading="lazy"><b>駅</b><span>時こくと時間</span><em>完全版</em></li>
-      <li><img src="next/shops/craft.webp" alt="" loading="lazy"><img class="mgr" src="next/chars/sheep.webp" alt="" loading="lazy"><b>手芸屋</b><span>長さ</span><em>完全版</em></li>
-      <li><img src="next/shops/fish.webp" alt="" loading="lazy"><img class="mgr" src="next/chars/octopus.webp" alt="" loading="lazy"><b>魚屋</b><span>重さ</span><em>完全版</em></li>
-      <li><img src="next/shops/post.webp" alt="" loading="lazy"><img class="mgr" src="next/chars/penguin.webp" alt="" loading="lazy"><b>郵便局</b><span>長さの合計と表</span><em>完全版</em></li>
-      <li><img src="next/shops/stationery.webp" alt="" loading="lazy"><img class="mgr" src="next/chars/squirrel.webp" alt="" loading="lazy"><b>文房具屋</b><span>小数</span><em>完全版</em></li>
-      <li><img src="next/shops/cake.webp" alt="" loading="lazy"><img class="mgr" src="next/chars/cow.webp" alt="" loading="lazy"><b>ケーキ工房</b><span>分数</span><em>完全版</em></li>
-      <li><img src="next/shops/market.webp" alt="" loading="lazy"><img class="mgr" src="next/chars/panda.webp" alt="" loading="lazy"><b>スーパー</b><span>お金とおつり</span><em>完全版</em></li>
-      <li><img src="next/shops/gas.webp" alt="" loading="lazy"><img class="mgr" src="next/chars/lion.webp" alt="" loading="lazy"><b>ガソリンスタンド</b><span>小数のかけ算</span><em>完全版</em></li>
-      <li><img src="next/shops/delivery.webp" alt="" loading="lazy"><img class="mgr" src="next/chars/cheetah.webp" alt="" loading="lazy"><b>配達センター</b><span>速さ・時間・道のり</span><em>完全版</em></li>
-      <li><img src="next/shops/airport.webp" alt="" loading="lazy"><img class="mgr" src="next/chars/seagull.webp" alt="" loading="lazy"><b>空港</b><span>総まとめ</span><em>完全版</em></li>
-    </ul>
+  <div class="street" tabindex="0" aria-label="町の通りとお店の単元（横にスクロールできます）">
+    <div class="road">
+      <img class="far" src="next/street/far.webp" width="1890" height="460" alt="" loading="lazy">
+      <img class="near" src="next/street/near.webp" width="4320" height="460" alt="ゲームの町の地図。お店が通りにならんでいる" loading="lazy">
+      <img class="train" src="next/street/train.webp" alt="" loading="lazy">
+      <img class="car c1" src="next/street/car_red.webp" alt="" loading="lazy"><img class="car c2" src="next/street/bus.webp" alt="" loading="lazy">
+      <img class="car c3 fwd" src="next/street/car_yellow.webp" alt="" loading="lazy"><img class="car c4 fwd" src="next/street/car_blue.webp" alt="" loading="lazy">
+      <ul class="plates">
+      <li style="left:1080px;top:282px"><b>おにぎり屋</b><span>たし算</span><em class="free">無料</em></li>
+      <li style="left:1224px;top:347px"><b>倉庫</b><span>ひき算</span><em class="free">無料</em></li>
+      <li style="left:1368px;top:282px"><b>花屋</b><span>かけ算（九九）</span><em class="free">無料</em></li>
+      <li style="left:1512px;top:347px"><b>パン屋</b><span>わり算</span><em class="free">無料</em></li>
+      <li style="left:1656px;top:160px"><b>駅</b><span>時こくと時間</span><em>完全版</em></li>
+      <li style="left:1800px;top:282px"><b>手芸屋</b><span>長さ</span><em>完全版</em></li>
+      <li style="left:1944px;top:347px"><b>魚屋</b><span>重さ</span><em>完全版</em></li>
+      <li style="left:2088px;top:282px"><b>郵便局</b><span>長さの合計と表</span><em>完全版</em></li>
+      <li style="left:2232px;top:347px"><b>文房具屋</b><span>小数</span><em>完全版</em></li>
+      <li style="left:2376px;top:282px"><b>ケーキ工房</b><span>分数</span><em>完全版</em></li>
+      <li style="left:2520px;top:347px"><b>スーパー</b><span>お金とおつり</span><em>完全版</em></li>
+      <li style="left:2664px;top:282px"><b>ガソリンスタンド</b><span>小数のかけ算</span><em>完全版</em></li>
+      <li style="left:2808px;top:347px"><b>配達センター</b><span>速さ・時間・道のり</span><em>完全版</em></li>
+      <li style="left:2912px;top:168px"><b>空港</b><span>総まとめ</span><em>完全版</em></li>
+      </ul>
+    </div>
   </div>
   <p class="street-hint">← 横にスワイプできます →</p>
 </section>
@@ -249,13 +273,17 @@
       <details><summary>どの端末で遊べますか？</summary>
         <p>iPhone と iPad で遊べます。Apple シリコン搭載の Mac でも動きます。Android 版は準備中です。</p></details>
       <details><summary>インターネットにつながっていなくても遊べますか？</summary>
-        <p>はい。日本語の声もアプリに入っているので、オフラインで遊べます。通信するのは、iCloud への記録のアップロード・ダウンロード、購入、Game Center、外国語の声のダウンロードのときだけです。</p></details>
+        <p>はい。日本語の声もアプリに入っているので、オフラインで遊べます。通信するのは、iCloud への記録のアップロード・ダウンロード、購入、Game Center、日本語以外の声のダウンロードのときだけです。</p></details>
       <details><summary>機種変更やアプリの入れ直しで、購入はどうなりますか？</summary>
-        <p>同じ Apple アカウントなら、町の地図の「がんばり記録」→「完全版について」にある「購入を復元」で取り戻せます。もう一度お金がかかることはありません。</p></details>
+        <p>同じ Apple アカウントなら、町の地図の「がんばり記録」→「完全版について」にある「購入を復元」で取り戻せます。もう一度お金がかかることはありません。「完全版」はファミリー共有にも対応しているので、家族の端末でも使えます。</p></details>
       <details><summary>遊んだ記録は引き継げますか？</summary>
-        <p>タイトル画面の右上の「iCloud」から、記録を iCloud にアップロードしておくと、別の端末やアプリの入れ直しのあとにダウンロードして続きから遊べます。アップロードしていない記録は、アプリを削除すると消えます。</p></details>
-      <details><summary>外国語でも遊べますか？</summary>
-        <p>はい。英語・スペイン語・フランス語・イタリア語・ドイツ語で遊べます。端末の言語に合わせて表示され、タイトル画面の「言語 / Language」から切り替えることもできます。外国語の声は、使うときにダウンロードします。</p></details>
+        <p>遊んだ記録は端末の中に保存しています。タイトル画面の右上の「iCloud」から、記録を iCloud にアップロードしておくと、別の端末やアプリの入れ直しのあとにダウンロードして続きから遊べます（同じ Apple アカウントで iCloud にサインインしている必要があります）。アップロードしていない記録は、アプリを削除すると消えます。</p></details>
+      <details><summary>子どもの進み具合を見るには？</summary>
+        <p>町の地図の「がんばり記録」で、合格したお店の数、単元ごとの正解の数、最近まちがえた問題を見られます。</p></details>
+      <details><summary>トロフィー（Game Center）とは？</summary>
+        <p>お店で合格したときなどにもらえる記念のトロフィーです。端末で Game Center にサインインしているときだけ記録されます。サインインしていなくても、ゲームはすべて遊べます。</p></details>
+      <details><summary>日本語以外でも遊べますか？</summary>
+        <p>はい。日本語・英語・スペイン語・ドイツ語・フランス語・イタリア語の6つの言語で、どれも声つきです。タイトル画面の「言語 / Language」からいつでも切り替えられます。日本語の声はアプリに入っています。ほかの言語の声は、使うときに無料でダウンロードします。</p></details>
     </div>
   </div>
 </section>
@@ -284,10 +312,14 @@
 
 <footer>
   <div class="wrap">
-    <span>© まちかどバイト算数</span>
+    <span>© 2026 Akarie</span>
     <a href="privacy.html">プライバシーポリシー</a>
     <a href="#support">お問い合わせ</a>
-    <a href="en.html" hreflang="en">English</a>
+    <a href="en.html" data-lang="en" hreflang="en">English</a>
+    <a href="es.html" data-lang="es" hreflang="es">Español</a>
+    <a href="de.html" data-lang="de" hreflang="de">Deutsch</a>
+    <a href="fr.html" data-lang="fr" hreflang="fr">Français</a>
+    <a href="it.html" data-lang="it" hreflang="it">Italiano</a>
   </div>
 </footer>
 <div class="sticky-cta"><a class="btn" href="https://apps.apple.com/app/id6820797295">App Store で無料ダウンロード</a></div>

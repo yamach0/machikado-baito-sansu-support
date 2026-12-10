@@ -15,13 +15,17 @@
 
   // いちばん上の動画の音
   var v = document.getElementById('pv'), b = document.getElementById('pv-sound');
-  function muteVideo() { if (v && !v.muted) { v.muted = true; b.setAttribute('aria-pressed', 'false'); b.textContent = '🔊 声を聞く'; } }
+  function label() {
+    b.setAttribute('aria-pressed', String(!v.muted));
+    b.textContent = v.muted ? '🔇 音を出す' : '🔊 ミュート';
+    b.setAttribute('aria-label', v.muted ? '動画の音を出す' : '動画の音を消す');
+  }
+  function muteVideo() { if (v && !v.muted) { v.muted = true; label(); } }
   if (v && b) b.addEventListener('click', function () {
     stopVoice();
     v.muted = !v.muted;
     if (!v.muted) { v.currentTime = 0; v.play(); }
-    b.setAttribute('aria-pressed', String(!v.muted));
-    b.textContent = v.muted ? '🔊 声を聞く' : '🔇 音を消す';
+    label();
   });
 
   // 声を鳴らして、そのあいだ口をパクパク（通常の絵としゃべる絵を交互に）、終わったら笑顔
@@ -98,15 +102,21 @@
     });
   });
 
-  // 通りをゆっくり自動で流す（さわったら止める）
-  var st = document.querySelector('.street');
+  // 通りをゆっくり自動で流す（さわったら止める）。奥の山や町は手前よりゆっくり動かす
+  var st = document.querySelector('.street'), far = document.querySelector('.road .far');
+  if (st && far) st.addEventListener('scroll', function () {
+    var z = parseFloat(getComputedStyle(st).getPropertyValue('--z')) || 1;
+    var view = st.clientWidth / z, x = st.scrollLeft / z;
+    var r = Math.max(0, (1890 - view) / (4320 - view));
+    far.style.transform = 'translateX(' + (x * (1 - r)) + 'px)';
+  }, { passive: true });
   if (st && !reduce) {
     var paused = false, dir = 1, last = 0, vis = false;
     ['pointerdown', 'wheel', 'touchstart', 'focus'].forEach(function (ev) { st.addEventListener(ev, function () { paused = true; }, { passive: true }); });
     new IntersectionObserver(function (es) { vis = es[0].isIntersecting; }).observe(st);
     (function step(t) {
       if (!paused && vis && last) {
-        st.scrollLeft += dir * (t - last) * 0.04;
+        st.scrollLeft += dir * (t - last) * 0.05;
         if (st.scrollLeft + st.clientWidth >= st.scrollWidth - 1) dir = -1;
         else if (st.scrollLeft <= 0) dir = 1;
       }
@@ -114,6 +124,20 @@
       if (!paused) requestAnimationFrame(step);
     })(0);
   }
+
+  // 言語のプルダウン（本番では lang.js が同じことをする）
+  var sel = document.getElementById('lang-select');
+  if (sel) sel.addEventListener('change', function () {
+    var o = sel.options[sel.selectedIndex];
+    try { localStorage.setItem('lang', o.getAttribute('lang')); } catch (e) {}
+    location.href = o.value;
+  });
+
+  // 通りは駅のあたりから見せる
+  if (st) requestAnimationFrame(function () {
+    var z = parseFloat(getComputedStyle(st).getPropertyValue('--z')) || 1;
+    st.scrollLeft = Math.max(0, 1000 * z - st.clientWidth * 0.1);
+  });
 
   // スマホ下のダウンロードボタンは、最初の画面を過ぎてから出す
   var sticky = document.querySelector('.sticky-cta'), hero = document.querySelector('.hero');
