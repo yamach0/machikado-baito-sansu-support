@@ -2,45 +2,45 @@
   "packs": [
     {
       "lang": "ja",
-      "version": 3,
-      "url": "https://yamach0.github.io/machikado-baito-sansu-support/voice/ja-3.zip",
-      "size": 54790895,
-      "sha256": "9a9f80a40fc2d8bc9875820463d6c0782b54c32bab7216b6ac2854f7eb8c54dc"
+      "version": 4,
+      "url": "https://yamach0.github.io/machikado-baito-sansu-support/voice/ja-4.zip",
+      "size": 75587782,
+      "sha256": "9f01a3095e19cd7c50137ab16b52860be6cebeb9e0e3a92b7302360ad4888181"
     },
     {
       "lang": "en",
-      "version": 7,
-      "url": "https://yamach0.github.io/machikado-baito-sansu-support/voice/en-7.zip",
-      "size": 59317802,
-      "sha256": "abc5c5677189196f6c73cef5aa47146c0406a293e835e64285ee5b0566db6f13"
+      "version": 8,
+      "url": "https://yamach0.github.io/machikado-baito-sansu-support/voice/en-8.zip",
+      "size": 65003039,
+      "sha256": "b527d10ad23f113b27cd49f9b3546825cf518250a7cc8c0b59b17b87db8a7a0e"
     },
     {
       "lang": "es",
-      "version": 5,
-      "url": "https://yamach0.github.io/machikado-baito-sansu-support/voice/es-5.zip",
-      "size": 68031084,
-      "sha256": "21ac9faee7cd180e6c87ffd01fd2c4bc844c0b81ef4698121a43542ff1ce4644"
+      "version": 6,
+      "url": "https://yamach0.github.io/machikado-baito-sansu-support/voice/es-6.zip",
+      "size": 68108234,
+      "sha256": "7b751439f682d12fa70f14eae607006c9f52abcabf2cf1bde684164871e48305"
     },
     {
       "lang": "it",
-      "version": 4,
-      "url": "https://yamach0.github.io/machikado-baito-sansu-support/voice/it-4.zip",
-      "size": 64266043,
-      "sha256": "817f36d0683e3806dd5014ab22bc334607150f085f931d3c96d05b6fd1e8c3e2"
+      "version": 5,
+      "url": "https://yamach0.github.io/machikado-baito-sansu-support/voice/it-5.zip",
+      "size": 69635230,
+      "sha256": "b4e4a2942c72b8c066ff914f6d7ebf56265a18cf5339bc3738b77bc5da87fc4e"
     },
     {
       "lang": "fr",
-      "version": 5,
-      "url": "https://yamach0.github.io/machikado-baito-sansu-support/voice/fr-5.zip",
-      "size": 59781364,
-      "sha256": "b8ad1a8a5cf313d14489a78fa4238f346093def4267038c77c00fd911424cfab"
+      "version": 6,
+      "url": "https://yamach0.github.io/machikado-baito-sansu-support/voice/fr-6.zip",
+      "size": 59842472,
+      "sha256": "c0e10dc1d01173f678eb0f30b09df1d0cf04dc025908bb171b8f0a5b731bd39d"
     },
     {
       "lang": "de",
-      "version": 3,
-      "url": "https://yamach0.github.io/machikado-baito-sansu-support/voice/de-3.zip",
-      "size": 68703660,
-      "sha256": "5aed573254a2b93f378a803ac78fa04a9d91ac217c9cb1c574a5664b71282d87"
+      "version": 4,
+      "url": "https://yamach0.github.io/machikado-baito-sansu-support/voice/de-4.zip",
+      "size": 68783216,
+      "sha256": "e495d270dbfc9dd4856c7d0ea0a1f39ebb7dd19f0e51724acfb42a143dd62915"
     }
   ]
 }
