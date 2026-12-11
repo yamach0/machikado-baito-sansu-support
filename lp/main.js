@@ -107,6 +107,37 @@
     })(0);
   }
 
+  // PCのマウスでも通りをつかんで左右に動かせるようにする（指は元からスワイプできる）
+  if (st) {
+    var drag = null;
+    st.addEventListener('dragstart', function (e) { e.preventDefault(); });
+    st.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      drag = { x: e.clientX, left: st.scrollLeft, v: 0, t: e.timeStamp, px: e.clientX };
+      st.classList.add('dragging');
+      st.setPointerCapture(e.pointerId);
+    });
+    st.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      st.scrollLeft = drag.left - (e.clientX - drag.x);
+      var dt = e.timeStamp - drag.t;
+      if (dt > 0) { drag.v = (drag.px - e.clientX) / dt; drag.t = e.timeStamp; drag.px = e.clientX; }
+    });
+    var endDrag = function () {
+      if (!drag) return;
+      var v = drag.v; drag = null;
+      st.classList.remove('dragging');
+      if (reduce) return;
+      (function glide() {   // 手をはなしたあと少しすべる
+        if (Math.abs(v) < 0.02 || drag) return;
+        st.scrollLeft += v * 16; v *= 0.9;
+        requestAnimationFrame(glide);
+      })();
+    };
+    st.addEventListener('pointerup', endDrag);
+    st.addEventListener('pointercancel', endDrag);
+  }
+
   // 通りは駅のあたりから見せる
   if (st) requestAnimationFrame(function () {
     var z = parseFloat(getComputedStyle(st).getPropertyValue('--z')) || 1;
