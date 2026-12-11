@@ -23,12 +23,12 @@
 <script src="lang.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap">
 <meta name="apple-itunes-app" content="app-id=6820797295">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"MobileApplication","name":"Town Job Math","operatingSystem":"iOS, iPadOS","applicationCategory":"EducationalApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"inLanguage":["ja","en","es","de","fr","it"],"downloadUrl":"https://apps.apple.com/app/id6820797295","image":"https://yamach0.github.io/machikado-baito-sansu-support/app_icon.png"}
 </script>
-<link rel="stylesheet" href="lp.css">
+<link rel="stylesheet" href="lp/style.css">
 </head>
 <body>
 
@@ -36,13 +36,12 @@
   <div class="wrap">
     <a class="brand" href="#top"><img src="app_icon.png" alt="">Town Job Math</a>
     <nav aria-label="In questa pagina">
-      <a href="#features">Caratteristiche</a>
+      <a href="#voices">Voci</a>
+      <a href="#langs">6 lingue</a>
+      <a href="#town">Negozi e argomenti</a>
       <a href="#play">Come si gioca</a>
-      <a href="#learn">Cosa si impara</a>
-      <a href="#safe">Per i genitori</a>
-      <a href="#price">Prezzi</a>
-      <a href="#faq">Domande frequenti</a>
-      <a href="#support">Contatti</a>
+      <a href="#price">Prezzo</a>
+      <a href="#faq">FAQ</a>
     </nav>
     <label class="lang-pick"><span aria-hidden="true">🌐</span>
       <select id="lang-select" aria-label="Lingua / Language">
@@ -59,135 +58,148 @@
 
 <main id="top">
 
-<!-- First view -->
-<div class="hero">
-  <div class="wrap">
-    <div>
+<section class="hero">
+  <div class="sky" aria-hidden="true"><i class="cloud c1"></i><i class="cloud c2"></i><i class="cloud c3"></i></div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
       <h1><span class="en-title">Town Job Math</span></h1>
       <p class="lead">Lavora nei negozi della città.<br>Impara la matematica mentre dai una mano.</p>
-      <p>Conta gli onigiri ordinati, leggi l’orologio in stazione, misura le frazioni in pasticceria. I bambini si esercitano con la matematica della primaria aiutando i simpatici animali che gestiscono i negozi della città.</p>
-      <ul class="chips">
-        <li>Da 6 a 12 anni</li>
-        <li>🔊 Tutto con le voci</li>
-        <li>🌏 6 lingue, tutte con le voci</li>
-        <li>📱 In verticale o in orizzontale</li>
-        <li>14 negozi, 14 argomenti</li>
-        <li>Senza pubblicità</li>
-        <li>Nessun dato raccolto</li>
-        <li>4 negozi gratis</li>
-      </ul>
+      <p class="hero-sub">Conta gli onigiri ordinati, leggi l’orologio in stazione, misura le frazioni in pasticceria. I bambini si esercitano con la matematica della primaria aiutando i simpatici animali che gestiscono i negozi della città.</p>
       <div class="cta">
+        <a class="btn big" href="https://apps.apple.com/app/id6820797295">Scarica gratis su App Store</a>
         <a class="store" href="https://apps.apple.com/app/id6820797295"><img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/it-it?size=250x83" width="150" height="50" alt="Scarica su App Store"></a>
-        <a class="btn ghost" href="#price">Vedi i prezzi</a>
-        <a class="btn ghost" href="#play">Come si gioca</a>
-        <div class="soon">Per iPhone e iPad. Già disponibile su App Store (la versione per Android è in arrivo).</div>
       </div>
+      <ul class="chips">
+        <li>Da 6 a 12 anni</li><li>🌏 6 lingue, tutte con le voci</li><li>📱 In verticale o in orizzontale</li><li>Senza pubblicità</li><li>4 negozi gratis</li>
+      </ul>
     </div>
     <div class="hero-visual">
       <div class="phone tall video">
         <video id="pv" src="video/preview-en.mp4" poster="img/en/poster.webp" width="480" height="1040" autoplay muted loop playsinline preload="metadata" aria-label="Video di gioco"></video>
-        <button type="button" class="sound" id="pv-sound" aria-pressed="false" aria-label="Attiva l’audio del video">🔇 Attiva audio</button>
-      </div>
-      <div class="cast" aria-hidden="true">
-        <img src="img/chars/granny.webp" alt=""><img src="img/chars/beaver.webp" alt=""><img src="img/chars/bear.webp" alt=""><img src="img/chars/hen.webp" alt=""><img src="img/chars/owl.webp" alt=""><img src="img/chars/octopus.webp" alt=""><img src="img/chars/cow.webp" alt=""><img src="img/chars/seagull.webp" alt="">
+        <button type="button" class="sound" id="pv-sound" data-on="🔊 Muto" data-off="🔇 Attiva audio" data-on-label="Disattiva l’audio del video" data-off-label="Attiva l’audio del video" aria-pressed="false" aria-label="Attiva l’audio del video">🔇 Attiva audio</button>
       </div>
     </div>
   </div>
-</div>
-
-<!-- Features -->
-<section id="features" class="alt">
-  <div class="wrap">
-    <h2>Tre cose che i bambini adorano</h2>
-    <p class="sub">Pensato perché i bambini imparino la matematica in modo naturale, giocando.</p>
-    <div class="features">
-      <div class="feature">
-        <div class="ico">🔊</div>
-        <h3>Tutti i personaggi parlano</h3>
-        <p>Tutte le battute dei negozianti e dei clienti hanno la voce, così anche i bambini che stanno ancora imparando a leggere possono giocare da soli.</p>
-      </div>
-      <div class="feature">
-        <div class="ico">🌏</div>
-        <h3>Gioca in 6 lingue</h3>
-        <p>Inglese, giapponese, spagnolo, tedesco, francese e italiano. Puoi cambiare lingua quando vuoi dalla schermata «Lingua / Language», e anche i personaggi parlano in quella lingua: così i bambini possono provare una seconda lingua insieme alla matematica.</p>
-      </div>
-      <div class="feature">
-        <div class="ico">📱</div>
-        <h3>In verticale o in orizzontale</h3>
-        <p>Tieni l’iPhone o l’iPad in verticale o in orizzontale. Lo schermo si adatta, così i bambini possono giocare nel modo più comodo.</p>
-      </div>
+  <div class="hill" aria-hidden="true">
+    <div class="parade">
+      <img src="lp/chars/granny.webp" alt="" data-c="granny"><img src="lp/chars/hen.webp" alt="" data-c="hen"><img src="lp/chars/owl.webp" alt="" data-c="owl"><img src="lp/chars/cow.webp" alt="" data-c="cow"><img src="lp/chars/octopus.webp" alt="" data-c="octopus"><img src="lp/chars/seagull.webp" alt="" data-c="seagull">
     </div>
-    <div class="orient">
+  </div>
+</section>
+
+<section id="voices" class="panel cream">
+  <div class="wrap">
+    <p class="kicker reveal">Punto forte 1</p>
+    <h2 class="reveal">Tutti i personaggi parlano</h2>
+    <p class="sub reveal">Tutte le battute dei negozianti e dei clienti hanno la voce, così anche i bambini che stanno ancora imparando a leggere possono giocare da soli. <b>Tocca un personaggio per sentirlo parlare.</b></p>
+    <div class="talkers">
+      <button type="button" class="talker reveal" data-c="granny" data-v="it-granny">
+        <span class="bubble"><span>Che bello che sei venuto. Sei venuto a lavorare qui!</span></span>
+        <img src="lp/chars/granny.webp" width="256" height="256" alt="Negozio di onigiri" loading="lazy">
+        <span class="name">Negozio di onigiri</span>
+      </button>
+      <button type="button" class="talker reveal" data-c="owl" data-v="it-owl">
+        <span class="bubble"><span>Benvenuto alla stazione. Sei venuto a lavorare qui!</span></span>
+        <img src="lp/chars/owl.webp" width="256" height="256" alt="Stazione" loading="lazy">
+        <span class="name">Stazione</span>
+      </button>
+      <button type="button" class="talker reveal" data-c="octopus" data-v="it-octopus">
+        <span class="bubble"><span>Ciao, benvenuto! Sei venuto a lavorare qui!</span></span>
+        <img src="lp/chars/octopus.webp" width="256" height="256" alt="Pescheria" loading="lazy">
+        <span class="name">Pescheria</span>
+      </button>
+      <button type="button" class="talker reveal" data-c="hen" data-v="it-hen">
+        <span class="bubble"><span>Con la divisione hai spartito il pane in modo giusto.</span></span>
+        <img src="lp/chars/hen.webp" width="256" height="256" alt="Panetteria" loading="lazy">
+        <span class="name">Panetteria</span>
+      </button>
+      <button type="button" class="talker reveal" data-c="cow" data-v="it-cow">
+        <span class="bubble"><span>Hai tagliato le torte per bene con le frazioni.</span></span>
+        <img src="lp/chars/cow.webp" width="256" height="256" alt="Pasticceria" loading="lazy">
+        <span class="name">Pasticceria</span>
+      </button>
+      <button type="button" class="talker reveal" data-c="bear" data-v="it-bear">
+        <span class="bubble"><span>Bel lavoro! Tutte giuste! Fantastico!</span></span>
+        <img src="lp/chars/bear.webp" width="256" height="256" alt="Fioraio" loading="lazy">
+        <span class="name">Fioraio</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<section id="langs" class="panel blue">
+  <div class="wrap langs-grid">
+    <div>
+      <p class="kicker reveal">Punto forte 2</p>
+      <h2 class="reveal left">Gioca in 6 lingue</h2>
+      <p class="reveal">Inglese, giapponese, spagnolo, tedesco, francese e italiano. Puoi cambiare lingua quando vuoi dalla schermata «Lingua / Language», e anche i personaggi parlano in quella lingua: così i bambini possono provare una seconda lingua insieme alla matematica.</p>
+      <div class="langbtns reveal" role="group" aria-label="Scegli una lingua per sentire la voce">
+        <button type="button" data-l="ja" lang="ja" aria-pressed="false">日本語</button>
+        <button type="button" data-l="en" lang="en" aria-pressed="false">English</button>
+        <button type="button" data-l="es" lang="es" aria-pressed="false">Español</button>
+        <button type="button" data-l="de" lang="de" aria-pressed="false">Deutsch</button>
+        <button type="button" data-l="fr" lang="fr" aria-pressed="false">Français</button>
+        <button type="button" data-l="it" lang="it" aria-pressed="true">Italiano</button>
+      </div>
+      <p class="hint reveal">Tocca un pulsante e la nonna lo dice in quella lingua.</p>
+    </div>
+    <div class="lang-stage reveal">
+      <span class="bubble big" id="lang-bubble" lang="it">Bel lavoro oggi. Tutte giuste! Fantastico!</span>
+      <img id="lang-char" src="lp/chars/granny.webp" width="256" height="256" alt="" loading="lazy">
+    </div>
+  </div>
+  <script type="application/json" id="lang-lines">{"ja": "お<ruby>疲<rt>つか</rt></ruby>れさん。<ruby>全部<rt>ぜんぶ</rt></ruby><ruby>正解<rt>せいかい</rt></ruby>！すごいね！", "en": "Good work today. All correct! Amazing!", "es": "Buen trabajo hoy. ¡Todo correcto! ¡Increíble!", "de": "Gute Arbeit heute. Alles richtig! Toll!", "fr": "Bon travail aujourd’hui. Tout juste ! Génial !", "it": "Bel lavoro oggi. Tutte giuste! Fantastico!"}</script>
+</section>
+
+<section id="orient" class="panel cream">
+  <div class="wrap">
+    <p class="kicker reveal">Punto forte 3</p>
+    <h2 class="reveal">In verticale o in orizzontale</h2>
+    <p class="sub reveal">Tieni l’iPhone o l’iPad in verticale o in orizzontale. Lo schermo si adatta, così i bambini possono giocare nel modo più comodo.</p>
+    <div class="orient reveal">
       <figure><div class="phone tall small"><img src="img/en/portrait.webp" width="540" height="1177" loading="lazy" alt="Schermata in verticale: contare gli onigiri nel negozio di onigiri"></div><figcaption>Verticale</figcaption></figure>
       <figure class="wide"><div class="phone small"><img src="img/en/shift.webp" width="1519" height="702" loading="lazy" alt="Schermata in orizzontale: rispondere a un ordine nel negozio di onigiri"></div><figcaption>Orizzontale</figcaption></figure>
     </div>
   </div>
 </section>
 
-<!-- How to play -->
-<section id="play">
+<section id="town" class="panel green">
   <div class="wrap">
-    <h2>Come si gioca</h2>
-    <p class="sub">Ogni lavoro è di 10 domande e dura pochi minuti, così è facile trovare il tempo anche nelle giornate piene.</p>
-    <div class="steps">
-      <div class="step">
-        <div class="phone small"><img src="img/en/town.webp" width="1519" height="702" loading="lazy" alt="La mappa della città"></div>
-        <h3>Scegli un negozio sulla mappa della città</h3>
-        <p>Entra in un negozio con il cartello «Cercasi!». Quando superi un negozio, puoi provare anche i suoi lavori più difficili da ★2 e ★3.</p>
-      </div>
-      <div class="step">
-        <div class="phone small"><img src="img/en/briefing.webp" width="1519" height="702" loading="lazy" alt="La padrona della panetteria spiega il lavoro"></div>
-        <h3>Ascolta il negoziante che ti spiega il lavoro</h3>
-        <p>Gli animali che gestiscono i negozi ti spiegano in cosa consiste il lavoro, con la voce.</p>
-      </div>
-      <div class="step">
-        <div class="phone small"><img src="img/en/shift.webp" width="1519" height="702" loading="lazy" alt="Rispondere a quanti onigiri ha ordinato un cliente"></div>
-        <h3>Rispondi alle domande dei clienti</h3>
-        <p>Rispondi giusto a 8 domande su 10 per superare il lavoro. Non sai come fare? Premi «Aiuto!» per una spiegazione con le immagini.</p>
-      </div>
-      <div class="step">
-        <div class="phone small"><img src="img/en/pass.webp" width="1519" height="702" loading="lazy" alt="Superare un lavoro e ricevere la paga"></div>
-        <h3>Goditi la città con la tua paga</h3>
-        <p>Spendi le monete in attrezzi e decorazioni per la città. Ogni lavoro superato apre il negozio successivo, fino all’aeroporto.</p>
-      </div>
+    <h2 class="reveal">Cosa si impara</h2>
+    <p class="sub reveal">Ogni nuovo negozio porta la matematica un passo più avanti. Si comincia con le addizioni, e l’ultimo negozio, l’aeroporto, mette insieme tutto.</p>
+  </div>
+  <div class="street" tabindex="0" aria-label="La via della città e l’argomento di ogni negozio (scorre di lato)">
+    <div class="road">
+      <img class="far" src="lp/street/far.webp" width="1890" height="460" alt="" loading="lazy">
+      <img class="near" src="lp/street/near.webp" width="4320" height="460" alt="La mappa della città nel gioco: negozi lungo una via con treno e auto" loading="lazy">
+      <img class="train" src="lp/street/train.webp" alt="" loading="lazy">
+      <img class="car c1" src="lp/street/car_red.webp" alt="" loading="lazy"><img class="car c2" src="lp/street/bus.webp" alt="" loading="lazy">
+      <img class="car c3 fwd" src="lp/street/car_yellow.webp" alt="" loading="lazy"><img class="car c4 fwd" src="lp/street/car_blue.webp" alt="" loading="lazy">
+      <ul class="plates">
+        <li style="left:1080px;top:282px"><b>Negozio di onigiri</b><span>Addizioni</span><em class="free">Gratis</em></li>
+        <li style="left:1224px;top:347px"><b>Magazzino</b><span>Sottrazioni</span><em class="free">Gratis</em></li>
+        <li style="left:1368px;top:282px"><b>Fioraio</b><span>Moltiplicazioni (tabelline)</span><em class="free">Gratis</em></li>
+        <li style="left:1512px;top:347px"><b>Panetteria</b><span>Divisioni</span><em class="free">Gratis</em></li>
+        <li style="left:1656px;top:160px"><b>Stazione</b><span>Leggere l’orologio e calcolare il tempo trascorso</span><em>Città completa</em></li>
+        <li style="left:1800px;top:282px"><b>Negozio di lavoretti</b><span>Lunghezze (leggere il metro)</span><em>Città completa</em></li>
+        <li style="left:1944px;top:347px"><b>Pescheria</b><span>Pesi (leggere la bilancia)</span><em>Città completa</em></li>
+        <li style="left:2088px;top:282px"><b>Ufficio postale</b><span>Sommare lunghezze e leggere una tabella</span><em>Città completa</em></li>
+        <li style="left:2232px;top:347px"><b>Cartoleria</b><span>Numeri decimali</span><em>Città completa</em></li>
+        <li style="left:2376px;top:282px"><b>Pasticceria</b><span>Frazioni</span><em>Città completa</em></li>
+        <li style="left:2520px;top:347px"><b>Supermercato</b><span>Soldi e resto</span><em>Città completa</em></li>
+        <li style="left:2664px;top:282px"><b>Benzinaio</b><span>Moltiplicare i numeri decimali (con la calcolatrice)</span><em>Città completa</em></li>
+        <li style="left:2808px;top:347px"><b>Centro consegne</b><span>Velocità, tempo e distanza</span><em>Città completa</em></li>
+        <li style="left:2912px;top:168px"><b>Aeroporto</b><span>Ripasso finale (numeri grandi, frazioni e altro)</span><em>Città completa</em></li>
+      </ul>
     </div>
   </div>
-</section>
-
-<!-- What kids learn -->
-<section id="learn" class="alt">
+  <p class="street-hint">← Scorri di lato →</p>
   <div class="wrap">
-    <h2>Cosa si impara</h2>
-    <p class="sub">Ogni nuovo negozio porta la matematica un passo più avanti. Si comincia con le addizioni, e l’ultimo negozio, l’aeroporto, mette insieme tutto.</p>
-
-    <p class="group-title">Negozi gratis <span class="tag free">Gratis</span></p>
-    <ul class="shops">
-      <li><img src="img/chars/granny.webp" alt=""><div><b>Negozio di onigiri</b><span>Addizioni</span></div></li>
-      <li><img src="img/chars/beaver.webp" alt=""><div><b>Magazzino</b><span>Sottrazioni</span></div></li>
-      <li><img src="img/chars/bear.webp" alt=""><div><b>Fioraio</b><span>Moltiplicazioni (tabelline)</span></div></li>
-      <li><img src="img/chars/hen.webp" alt=""><div><b>Panetteria</b><span>Divisioni</span></div></li>
-    </ul>
-
-    <p class="group-title">Negozi di Città completa <span class="tag full">Città completa</span></p>
-    <ul class="shops">
-      <li><img src="img/chars/owl.webp" alt=""><div><b>Stazione</b><span>Leggere l’orologio e calcolare il tempo trascorso</span></div></li>
-      <li><img src="img/chars/sheep.webp" alt=""><div><b>Negozio di lavoretti</b><span>Lunghezze (leggere il metro)</span></div></li>
-      <li><img src="img/chars/octopus.webp" alt=""><div><b>Pescheria</b><span>Pesi (leggere la bilancia)</span></div></li>
-      <li><img src="img/chars/penguin.webp" alt=""><div><b>Ufficio postale</b><span>Sommare lunghezze e leggere una tabella</span></div></li>
-      <li><img src="img/chars/squirrel.webp" alt=""><div><b>Cartoleria</b><span>Numeri decimali</span></div></li>
-      <li><img src="img/chars/cow.webp" alt=""><div><b>Pasticceria</b><span>Frazioni</span></div></li>
-      <li><img src="img/chars/panda.webp" alt=""><div><b>Supermercato</b><span>Soldi e resto</span></div></li>
-      <li><img src="img/chars/lion.webp" alt=""><div><b>Benzinaio</b><span>Moltiplicare i numeri decimali (con la calcolatrice)</span></div></li>
-      <li><img src="img/chars/cheetah.webp" alt=""><div><b>Centro consegne</b><span>Velocità, tempo e distanza</span></div></li>
-      <li><img src="img/chars/seagull.webp" alt=""><div><b>Aeroporto</b><span>Ripasso finale (numeri grandi, frazioni e altro)</span></div></li>
-    </ul>
-
     <div class="shots">
       <figure><div class="phone small"><img src="img/en/clock.webp" width="1519" height="702" loading="lazy" alt="Leggere l’orologio in stazione"></div><figcaption>Stazione: leggi l’orologio e calcola quanto manca all’arrivo del treno</figcaption></figure>
       <figure><div class="phone small"><img src="img/en/scale.webp" width="1519" height="702" loading="lazy" alt="Leggere la bilancia in pescheria"></div><figcaption>Pescheria: leggi la bilancia e calcola il prezzo</figcaption></figure>
       <figure><div class="phone small"><img src="img/en/fraction.webp" width="1519" height="702" loading="lazy" alt="Un problema con le frazioni in pasticceria"></div><figcaption>Pasticceria: sommare le frazioni</figcaption></figure>
     </div>
-
     <div class="extras">
       <div class="card"><div class="ico">⭐</div><h3>Tre livelli: da ★1 a ★3</h3><p>In ogni negozio, ogni stella è un po’ più difficile, come passare alla classe successiva. Supera una stella per aprire la prossima.</p></div>
       <div class="card"><div class="ico">💡</div><h3>«Aiuto!» spiega il ragionamento</h3><p>Le immagini mostrano il ragionamento dietro ogni problema, come «gruppi tutti uguali» per le moltiplicazioni e «dividere in parti uguali» per le divisioni.</p></div>
@@ -195,8 +207,20 @@
   </div>
 </section>
 
-<!-- For parents -->
-<section id="safe">
+<section id="play" class="panel cream">
+  <div class="wrap">
+    <h2 class="reveal">Come si gioca</h2>
+    <p class="sub reveal">Ogni lavoro è di 10 domande e dura pochi minuti, così è facile trovare il tempo anche nelle giornate piene.</p>
+    <ol class="steps">
+      <li class="reveal"><div class="shot"><img src="img/en/town.webp" width="1519" height="702" loading="lazy" alt="La mappa della città"></div><h3>Scegli un negozio sulla mappa della città</h3><p>Entra in un negozio con il cartello «Cercasi!». Quando superi un negozio, puoi provare anche i suoi lavori più difficili da ★2 e ★3.</p></li>
+      <li class="reveal"><div class="shot"><img src="img/en/briefing.webp" width="1519" height="702" loading="lazy" alt="La padrona della panetteria spiega il lavoro"></div><h3>Ascolta il negoziante che ti spiega il lavoro</h3><p>Gli animali che gestiscono i negozi ti spiegano in cosa consiste il lavoro, con la voce.</p></li>
+      <li class="reveal"><div class="shot"><img src="img/en/shift.webp" width="1519" height="702" loading="lazy" alt="Rispondere a quanti onigiri ha ordinato un cliente"></div><h3>Rispondi alle domande dei clienti</h3><p>Rispondi giusto a 8 domande su 10 per superare il lavoro. Non sai come fare? Premi «Aiuto!» per una spiegazione con le immagini.</p></li>
+      <li class="reveal"><div class="shot"><img src="img/en/pass.webp" width="1519" height="702" loading="lazy" alt="Superare un lavoro e ricevere la paga"></div><h3>Goditi la città con la tua paga</h3><p>Spendi le monete in attrezzi e decorazioni per la città. Ogni lavoro superato apre il negozio successivo, fino all’aeroporto.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="safe" class="panel peach">
   <div class="wrap">
     <h2>Tranquillità per i genitori</h2>
     <p class="sub">Pensato perché i bambini possano giocare da soli e i genitori stiano tranquilli.</p>
@@ -211,8 +235,7 @@
   </div>
 </section>
 
-<!-- Pricing -->
-<section id="price" class="alt">
+<section id="price" class="panel cream">
   <div class="wrap">
     <h2>Prezzi</h2>
     <p class="sub">Prima provalo gratis. Se piace a tuo figlio, sblocca tutta la città.</p>
@@ -242,8 +265,7 @@
   </div>
 </section>
 
-<!-- FAQ -->
-<section id="faq">
+<section id="faq" class="panel">
   <div class="wrap">
     <h2>Domande frequenti</h2>
     <div class="faq">
@@ -271,8 +293,18 @@
   </div>
 </section>
 
-<!-- Contact -->
-<section id="support" class="alt">
+<section class="finale">
+  <div class="wrap">
+    <div class="jumpers" aria-hidden="true">
+      <img src="lp/chars/granny_happy.webp" alt="" loading="lazy"><img src="lp/chars/hen_happy.webp" alt="" loading="lazy"><img src="lp/chars/owl_happy.webp" alt="" loading="lazy"><img src="lp/chars/cow_happy.webp" alt="" loading="lazy"><img src="lp/chars/seagull_happy.webp" alt="" loading="lazy">
+    </div>
+    <h2>Andiamo in città a lavorare!</h2>
+    <p>I primi 4 negozi sono gratis. Provalo.</p>
+    <a class="btn big" href="https://apps.apple.com/app/id6820797295">Scarica gratis su App Store</a>
+  </div>
+</section>
+
+<section id="support" class="panel cream">
   <div class="wrap support">
     <h2>Contatti</h2>
     <p>Per commenti o segnalazioni di problemi, scrivici all’indirizzo email qui sotto. Ci aiuta molto se ci dici il tuo dispositivo (iPhone, iPad o Mac) e in quale schermata si è verificato il problema. Puoi scriverci in italiano o in inglese.</p>
@@ -295,18 +327,6 @@
   </div>
 </footer>
 <div class="sticky-cta"><a class="btn" href="https://apps.apple.com/app/id6820797295">Scarica gratis su App Store</a></div>
-<script>
-(function () {
-  var v = document.getElementById('pv'), b = document.getElementById('pv-sound');
-  if (!v || !b) return;
-  b.addEventListener('click', function () {
-    v.muted = !v.muted;
-    if (!v.muted) { v.currentTime = 0; v.play(); }
-    b.setAttribute('aria-pressed', String(!v.muted));
-    b.textContent = v.muted ? '🔇 Attiva audio' : '🔊 Muto';
-    b.setAttribute('aria-label', v.muted ? 'Attiva l’audio del video' : 'Disattiva l’audio del video');
-  });
-})();
-</script>
+<script src="lp/main.js" defer></script>
 </body>
 </html>

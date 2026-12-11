@@ -24,12 +24,12 @@
 <script src="sale.js" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap">
 <meta name="apple-itunes-app" content="app-id=6820797295">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"MobileApplication","name":"まちかどバイト算数","operatingSystem":"iOS, iPadOS","applicationCategory":"EducationalApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":["ja","en"],"downloadUrl":"https://apps.apple.com/app/id6820797295","image":"https://yamach0.github.io/machikado-baito-sansu-support/app_icon.png"}
+{"@context":"https://schema.org","@type":"MobileApplication","name":"まちかどバイト算数","operatingSystem":"iOS, iPadOS","applicationCategory":"EducationalApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":["ja","en","es","de","fr","it"],"downloadUrl":"https://apps.apple.com/app/id6820797295","image":"https://yamach0.github.io/machikado-baito-sansu-support/app_icon.png"}
 </script>
-<link rel="stylesheet" href="lp.css">
+<link rel="stylesheet" href="lp/style.css">
 </head>
 <body>
 
@@ -37,13 +37,12 @@
   <div class="wrap">
     <a class="brand" href="#top"><img src="app_icon.png" alt="">まちかどバイト算数</a>
     <nav aria-label="ページ内">
-      <a href="#features">特長</a>
+      <a href="#voices">声つき</a>
+      <a href="#langs">6つの言語</a>
+      <a href="#town">お店と単元</a>
       <a href="#play">遊び方</a>
-      <a href="#learn">学べる内容</a>
-      <a href="#safe">安心ポイント</a>
       <a href="#price">料金</a>
       <a href="#faq">よくある質問</a>
-      <a href="#support">お問い合わせ</a>
     </nav>
     <label class="lang-pick"><span aria-hidden="true">🌐</span>
       <select id="lang-select" aria-label="言語 / Language">
@@ -60,135 +59,148 @@
 
 <main id="top">
 
-<!-- ファーストビュー -->
-<div class="hero">
-  <div class="wrap">
-    <div>
+<section class="hero">
+  <div class="sky" aria-hidden="true"><i class="cloud c1"></i><i class="cloud c2"></i><i class="cloud c3"></i></div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
       <h1><img src="img/title_logo.webp" width="900" height="360" alt="まちかどバイト算数"></h1>
-      <p class="lead">町のお店でアルバイト。<br>はたらきながら、算数がわかる。</p>
-      <p>おにぎり屋さんの注文を数えたり、駅で電車の時刻を読んだり、ケーキ工房で分数をはかったり。町の人たちを手伝いながら、小学校で習う算数を楽しく練習できるゲームです。</p>
-      <ul class="chips">
-        <li>小学1〜6年生</li>
-        <li>🔊 声つき</li>
-        <li>🌏 6つの言語（声つき）</li>
-        <li>📱 縦でも横でも</li>
-        <li>14のお店・14の単元</li>
-        <li>広告なし</li>
-        <li>データ収集なし</li>
-        <li>4店は無料</li>
-      </ul>
+      <p class="lead">町のお店で<span class="hl">アルバイト</span>。<br>はたらきながら、<br>算数がわかる。</p>
+      <p class="hero-sub">おにぎり屋さんの注文を数えたり、駅で電車の時刻を読んだり、ケーキ工房で分数をはかったり。町の人たちを手伝いながら、小学校で習う算数を楽しく練習できるゲームです。</p>
       <div class="cta">
+        <a class="btn big" href="https://apps.apple.com/app/id6820797295">App Store で無料ダウンロード</a>
         <a class="store" href="https://apps.apple.com/app/id6820797295"><img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/ja-jp?size=250x83" width="150" height="50" alt="App Storeからダウンロード"></a>
-        <a class="btn ghost" href="#price">料金を見る</a>
-        <a class="btn ghost" href="#play">遊び方</a>
-        <div class="soon">iPhone・iPad 向け。App Store で配信中です（Android 版は準備中）。</div>
       </div>
+      <ul class="chips">
+        <li>小学1〜6年生</li><li>🌏 6つの言語（声つき）</li><li>📱 縦でも横でも</li><li>広告なし</li><li>4店は無料</li>
+      </ul>
     </div>
     <div class="hero-visual">
       <div class="phone tall video">
         <video id="pv" src="video/preview-ja.mp4" poster="img/ja/poster.webp" width="480" height="1040" autoplay muted loop playsinline preload="metadata" aria-label="ゲームの紹介動画"></video>
-        <button type="button" class="sound" id="pv-sound" aria-pressed="false" aria-label="動画の音を出す">🔇 音を出す</button>
-      </div>
-      <div class="cast" aria-hidden="true">
-        <img src="img/chars/granny.webp" alt=""><img src="img/chars/beaver.webp" alt=""><img src="img/chars/bear.webp" alt=""><img src="img/chars/hen.webp" alt=""><img src="img/chars/owl.webp" alt=""><img src="img/chars/octopus.webp" alt=""><img src="img/chars/cow.webp" alt=""><img src="img/chars/seagull.webp" alt="">
+        <button type="button" class="sound" id="pv-sound" data-on="🔊 ミュート" data-off="🔇 音を出す" data-on-label="動画の音を消す" data-off-label="動画の音を出す" aria-pressed="false" aria-label="動画の音を出す">🔇 音を出す</button>
       </div>
     </div>
   </div>
-</div>
-
-<!-- 特長 -->
-<section id="features" class="alt">
-  <div class="wrap">
-    <h2>3つの特長</h2>
-    <p class="sub">遊びながら、自然に算数が身につくように作りました。</p>
-    <div class="features">
-      <div class="feature">
-        <div class="ico">🔊</div>
-        <h3>キャラクターがしゃべる</h3>
-        <p>店長やお客さんのセリフは、ぜんぶ声つき。漢字にはふりがなも付くので、字を読むのが苦手な子でもひとりで遊べます。</p>
-      </div>
-      <div class="feature">
-        <div class="ico">🌏</div>
-        <h3>6つの言語で遊べる</h3>
-        <p>日本語・英語・スペイン語・ドイツ語・フランス語・イタリア語で遊べます。「言語 / Language」でいつでも切り替えられ、どの言語でもキャラクターがその言葉でしゃべります。算数といっしょに外国語にもふれられます。</p>
-      </div>
-      <div class="feature">
-        <div class="ico">📱</div>
-        <h3>縦でも横でも遊べる</h3>
-        <p>iPhone・iPad を縦に持っても横に持っても、画面がそのまま合わせます。ソファでも机でも、遊びやすい向きでどうぞ。</p>
-      </div>
+  <div class="hill" aria-hidden="true">
+    <div class="parade">
+      <img src="lp/chars/granny.webp" alt="" data-c="granny"><img src="lp/chars/hen.webp" alt="" data-c="hen"><img src="lp/chars/owl.webp" alt="" data-c="owl"><img src="lp/chars/cow.webp" alt="" data-c="cow"><img src="lp/chars/octopus.webp" alt="" data-c="octopus"><img src="lp/chars/seagull.webp" alt="" data-c="seagull">
     </div>
-    <div class="orient">
+  </div>
+</section>
+
+<section id="voices" class="panel cream">
+  <div class="wrap">
+    <p class="kicker reveal">とくちょう 1</p>
+    <h2 class="reveal">キャラクターがしゃべる</h2>
+    <p class="sub reveal">店長やお客さんのセリフは、ぜんぶ声つき。漢字にはふりがなも付くので、字を読むのが苦手な子でもひとりで遊べます。 <b>キャラクターをタップすると、声でしゃべります。</b></p>
+    <div class="talkers">
+      <button type="button" class="talker reveal" data-c="granny" data-v="ja-granny">
+        <span class="bubble"><span><ruby>良<rt>よ</rt></ruby>く<ruby>来<rt>き</rt></ruby>たね。バイトに<ruby>来<rt>き</rt></ruby>てくれたんだね。</span></span>
+        <img src="lp/chars/granny.webp" width="256" height="256" alt="おにぎり屋" loading="lazy">
+        <span class="name">おにぎり屋</span>
+      </button>
+      <button type="button" class="talker reveal" data-c="owl" data-v="ja-owl">
+        <span class="bubble"><span><ruby>駅<rt>えき</rt></ruby>へようこそ。バイトに<ruby>来<rt>き</rt></ruby>てくれたんだね。</span></span>
+        <img src="lp/chars/owl.webp" width="256" height="256" alt="駅" loading="lazy">
+        <span class="name">駅</span>
+      </button>
+      <button type="button" class="talker reveal" data-c="octopus" data-v="ja-octopus">
+        <span class="bubble"><span>へい、らっしゃい！バイトに<ruby>来<rt>き</rt></ruby>てくれたんだね。</span></span>
+        <img src="lp/chars/octopus.webp" width="256" height="256" alt="魚屋" loading="lazy">
+        <span class="name">魚屋</span>
+      </button>
+      <button type="button" class="talker reveal" data-c="hen" data-v="ja-hen">
+        <span class="bubble"><span><ruby>割<rt>わ</rt></ruby>り<ruby>算<rt>ざん</rt></ruby>でパンを<ruby>仲良<rt>なかよ</rt></ruby>く<ruby>分<rt>わ</rt></ruby>けてくれたね。</span></span>
+        <img src="lp/chars/hen.webp" width="256" height="256" alt="パン屋" loading="lazy">
+        <span class="name">パン屋</span>
+      </button>
+      <button type="button" class="talker reveal" data-c="cow" data-v="ja-cow">
+        <span class="bubble"><span><ruby>分数<rt>ぶんすう</rt></ruby>でケーキをきれいに<ruby>切<rt>き</rt></ruby>り<ruby>分<rt>わ</rt></ruby>けてくれたね。</span></span>
+        <img src="lp/chars/cow.webp" width="256" height="256" alt="ケーキ工房" loading="lazy">
+        <span class="name">ケーキ工房</span>
+      </button>
+      <button type="button" class="talker reveal" data-c="bear" data-v="ja-bear">
+        <span class="bubble"><span>お<ruby>疲<rt>つか</rt></ruby>れさま。<ruby>全部<rt>ぜんぶ</rt></ruby><ruby>正解<rt>せいかい</rt></ruby>！すごいね！</span></span>
+        <img src="lp/chars/bear.webp" width="256" height="256" alt="花屋" loading="lazy">
+        <span class="name">花屋</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<section id="langs" class="panel blue">
+  <div class="wrap langs-grid">
+    <div>
+      <p class="kicker reveal">とくちょう 2</p>
+      <h2 class="reveal left">6つの言語で遊べる</h2>
+      <p class="reveal">日本語・英語・スペイン語・ドイツ語・フランス語・イタリア語で遊べます。「言語 / Language」でいつでも切り替えられ、どの言語でもキャラクターがその言葉でしゃべります。算数といっしょに外国語にもふれられます。</p>
+      <div class="langbtns reveal" role="group" aria-label="言語をえらんで声を聞く">
+        <button type="button" data-l="ja" lang="ja" aria-pressed="true">日本語</button>
+        <button type="button" data-l="en" lang="en" aria-pressed="false">English</button>
+        <button type="button" data-l="es" lang="es" aria-pressed="false">Español</button>
+        <button type="button" data-l="de" lang="de" aria-pressed="false">Deutsch</button>
+        <button type="button" data-l="fr" lang="fr" aria-pressed="false">Français</button>
+        <button type="button" data-l="it" lang="it" aria-pressed="false">Italiano</button>
+      </div>
+      <p class="hint reveal">ボタンを押すと、おばあさんがその言語でしゃべります。</p>
+    </div>
+    <div class="lang-stage reveal">
+      <span class="bubble big" id="lang-bubble" lang="ja">お<ruby>疲<rt>つか</rt></ruby>れさん。<ruby>全部<rt>ぜんぶ</rt></ruby><ruby>正解<rt>せいかい</rt></ruby>！すごいね！</span>
+      <img id="lang-char" src="lp/chars/granny.webp" width="256" height="256" alt="" loading="lazy">
+    </div>
+  </div>
+  <script type="application/json" id="lang-lines">{"ja": "お<ruby>疲<rt>つか</rt></ruby>れさん。<ruby>全部<rt>ぜんぶ</rt></ruby><ruby>正解<rt>せいかい</rt></ruby>！すごいね！", "en": "Good work today. All correct! Amazing!", "es": "Buen trabajo hoy. ¡Todo correcto! ¡Increíble!", "de": "Gute Arbeit heute. Alles richtig! Toll!", "fr": "Bon travail aujourd’hui. Tout juste ! Génial !", "it": "Bel lavoro oggi. Tutte giuste! Fantastico!"}</script>
+</section>
+
+<section id="orient" class="panel cream">
+  <div class="wrap">
+    <p class="kicker reveal">とくちょう 3</p>
+    <h2 class="reveal">縦でも横でも遊べる</h2>
+    <p class="sub reveal">iPhone・iPad を縦に持っても横に持っても、画面がそのまま合わせます。ソファでも机でも、遊びやすい向きでどうぞ。</p>
+    <div class="orient reveal">
       <figure><div class="phone tall small"><img src="img/ja/portrait.webp" width="540" height="960" loading="lazy" alt="縦向きの画面。駅で時計を読む問題"></div><figcaption>縦向き</figcaption></figure>
       <figure class="wide"><div class="phone small"><img src="img/ja/shift.webp" width="1519" height="702" loading="lazy" alt="横向きの画面。おにぎり屋で注文の数を答える問題"></div><figcaption>横向き</figcaption></figure>
     </div>
   </div>
 </section>
 
-<!-- 遊び方 -->
-<section id="play">
+<section id="town" class="panel green">
   <div class="wrap">
-    <h2>遊び方</h2>
-    <p class="sub">1回のアルバイトは10問。数分で終わるので、すきま時間にも続けやすい長さです。</p>
-    <div class="steps">
-      <div class="step">
-        <div class="phone small"><img src="img/ja/town.webp" width="1519" height="702" loading="lazy" alt="町の地図"></div>
-        <h3>町の地図でお店をえらぶ</h3>
-        <p>「ぼしゅう中」の看板が出ているお店に入ります。合格したお店では、★2・★3のむずかしい仕事にも挑戦できます。</p>
-      </div>
-      <div class="step">
-        <div class="phone small"><img src="img/ja/briefing.webp" width="1519" height="702" loading="lazy" alt="パン屋の店長が仕事を説明する画面"></div>
-        <h3>店長から仕事の説明を聞く</h3>
-        <p>動物の店長たちが、どんな仕事をするのかを声つきで教えてくれます。</p>
-      </div>
-      <div class="step">
-        <div class="phone small"><img src="img/ja/shift.webp" width="1519" height="702" loading="lazy" alt="おにぎり屋で注文の数を答える画面"></div>
-        <h3>お客さんの注文に答える</h3>
-        <p>10問中8問正解で合格。わからないときは「教えて！」で、絵を使った説明が見られます。</p>
-      </div>
-      <div class="step">
-        <div class="phone small"><img src="img/ja/pass.webp" width="1519" height="702" loading="lazy" alt="合格してバイト代をもらう画面"></div>
-        <h3>バイト代で町を楽しむ</h3>
-        <p>もらったコインで道具を買ったり、町をかざったり。合格すると次のお店がひらき、最後は空港へ。</p>
-      </div>
+    <h2 class="reveal">学べる内容</h2>
+    <p class="sub reveal">お店がひとつ進むごとに、単元も少しずつ先へ。たし算から始まり、最後の空港ではそれまでの総まとめに挑戦します。</p>
+  </div>
+  <div class="street" tabindex="0" aria-label="町の通りとお店の単元（横にスクロールできます）">
+    <div class="road">
+      <img class="far" src="lp/street/far.webp" width="1890" height="460" alt="" loading="lazy">
+      <img class="near" src="lp/street/near.webp" width="4320" height="460" alt="ゲームの町の地図。電車や車が走る通りにお店がならんでいる" loading="lazy">
+      <img class="train" src="lp/street/train.webp" alt="" loading="lazy">
+      <img class="car c1" src="lp/street/car_red.webp" alt="" loading="lazy"><img class="car c2" src="lp/street/bus.webp" alt="" loading="lazy">
+      <img class="car c3 fwd" src="lp/street/car_yellow.webp" alt="" loading="lazy"><img class="car c4 fwd" src="lp/street/car_blue.webp" alt="" loading="lazy">
+      <ul class="plates">
+        <li style="left:1080px;top:282px"><b>おにぎり屋</b><span>たし算</span><em class="free">無料</em></li>
+        <li style="left:1224px;top:347px"><b>倉庫</b><span>ひき算</span><em class="free">無料</em></li>
+        <li style="left:1368px;top:282px"><b>花屋</b><span>かけ算（九九）</span><em class="free">無料</em></li>
+        <li style="left:1512px;top:347px"><b>パン屋</b><span>わり算</span><em class="free">無料</em></li>
+        <li style="left:1656px;top:160px"><b>駅</b><span>時こくと時間（時計を読む）</span><em>完全版</em></li>
+        <li style="left:1800px;top:282px"><b>手芸屋</b><span>長さ（メジャーを読む）</span><em>完全版</em></li>
+        <li style="left:1944px;top:347px"><b>魚屋</b><span>重さ（はかりを読む）</span><em>完全版</em></li>
+        <li style="left:2088px;top:282px"><b>郵便局</b><span>長さの合計と表の読み取り</span><em>完全版</em></li>
+        <li style="left:2232px;top:347px"><b>文房具屋</b><span>小数</span><em>完全版</em></li>
+        <li style="left:2376px;top:282px"><b>ケーキ工房</b><span>分数</span><em>完全版</em></li>
+        <li style="left:2520px;top:347px"><b>スーパー</b><span>お金の計算とおつり</span><em>完全版</em></li>
+        <li style="left:2664px;top:282px"><b>ガソリンスタンド</b><span>小数のかけ算（電卓も使う）</span><em>完全版</em></li>
+        <li style="left:2808px;top:347px"><b>配達センター</b><span>速さ・時間・道のり</span><em>完全版</em></li>
+        <li style="left:2912px;top:168px"><b>空港</b><span>総まとめ（大きな数・分数など）</span><em>完全版</em></li>
+      </ul>
     </div>
   </div>
-</section>
-
-<!-- 学べる内容 -->
-<section id="learn" class="alt">
+  <p class="street-hint">← 横にスワイプできます →</p>
   <div class="wrap">
-    <h2>学べる内容</h2>
-    <p class="sub">お店がひとつ進むごとに、単元も少しずつ先へ。たし算から始まり、最後の空港ではそれまでの総まとめに挑戦します。</p>
-
-    <p class="group-title">無料で遊べるお店 <span class="tag free">無料</span></p>
-    <ul class="shops">
-      <li><img src="img/chars/granny.webp" alt=""><div><b>おにぎり屋</b><span>たし算</span></div></li>
-      <li><img src="img/chars/beaver.webp" alt=""><div><b>倉庫</b><span>ひき算</span></div></li>
-      <li><img src="img/chars/bear.webp" alt=""><div><b>花屋</b><span>かけ算（九九）</span></div></li>
-      <li><img src="img/chars/hen.webp" alt=""><div><b>パン屋</b><span>わり算</span></div></li>
-    </ul>
-
-    <p class="group-title">完全版で遊べるお店 <span class="tag full">完全版</span></p>
-    <ul class="shops">
-      <li><img src="img/chars/owl.webp" alt=""><div><b>駅</b><span>時こくと時間（時計を読む）</span></div></li>
-      <li><img src="img/chars/sheep.webp" alt=""><div><b>手芸屋</b><span>長さ（メジャーを読む）</span></div></li>
-      <li><img src="img/chars/octopus.webp" alt=""><div><b>魚屋</b><span>重さ（はかりを読む）</span></div></li>
-      <li><img src="img/chars/penguin.webp" alt=""><div><b>郵便局</b><span>長さの合計と表の読み取り</span></div></li>
-      <li><img src="img/chars/squirrel.webp" alt=""><div><b>文房具屋</b><span>小数</span></div></li>
-      <li><img src="img/chars/cow.webp" alt=""><div><b>ケーキ工房</b><span>分数</span></div></li>
-      <li><img src="img/chars/panda.webp" alt=""><div><b>スーパー</b><span>お金の計算とおつり</span></div></li>
-      <li><img src="img/chars/lion.webp" alt=""><div><b>ガソリンスタンド</b><span>小数のかけ算（電卓も使う）</span></div></li>
-      <li><img src="img/chars/cheetah.webp" alt=""><div><b>配達センター</b><span>速さ・時間・道のり</span></div></li>
-      <li><img src="img/chars/seagull.webp" alt=""><div><b>空港</b><span>総まとめ（大きな数・分数など）</span></div></li>
-    </ul>
-
     <div class="shots">
       <figure><div class="phone small"><img src="img/ja/clock.webp" width="1519" height="702" loading="lazy" alt="駅で時計を読んで答える問題"></div><figcaption>駅：時計を読んで、電車が来るまでの時間を答える</figcaption></figure>
       <figure><div class="phone small"><img src="img/ja/scale.webp" width="1519" height="702" loading="lazy" alt="魚屋ではかりを読む問題"></div><figcaption>魚屋：はかりの目もりを読んで、値段を出す</figcaption></figure>
       <figure><div class="phone small"><img src="img/ja/fraction.webp" width="1519" height="702" loading="lazy" alt="ケーキ工房の分数の問題"></div><figcaption>ケーキ工房：分数のたし算。学校と同じく分母から書けます</figcaption></figure>
     </div>
-
     <div class="extras">
       <div class="card"><div class="ico">⭐</div><h3>★1〜★3の3段階</h3><p>同じお店でも、★が上がるごとに学年が進むように少しずつむずかしくなります。ひとつ下の★に合格すると、次の★がひらきます。</p></div>
       <div class="card"><div class="ico">💡</div><h3>「教えて！」で考え方がわかる</h3><p>かけ算は「同じ数のまとまり」、わり算は「同じ数ずつ分ける」など、絵を使って考え方を説明します。</p></div>
@@ -196,8 +208,20 @@
   </div>
 </section>
 
-<!-- 安心ポイント -->
-<section id="safe">
+<section id="play" class="panel cream">
+  <div class="wrap">
+    <h2 class="reveal">遊び方</h2>
+    <p class="sub reveal">1回のアルバイトは10問。数分で終わるので、すきま時間にも続けやすい長さです。</p>
+    <ol class="steps">
+      <li class="reveal"><div class="shot"><img src="img/ja/town.webp" width="1519" height="702" loading="lazy" alt="町の地図"></div><h3>町の地図でお店をえらぶ</h3><p>「ぼしゅう中」の看板が出ているお店に入ります。合格したお店では、★2・★3のむずかしい仕事にも挑戦できます。</p></li>
+      <li class="reveal"><div class="shot"><img src="img/ja/briefing.webp" width="1519" height="702" loading="lazy" alt="パン屋の店長が仕事を説明する画面"></div><h3>店長から仕事の説明を聞く</h3><p>動物の店長たちが、どんな仕事をするのかを声つきで教えてくれます。</p></li>
+      <li class="reveal"><div class="shot"><img src="img/ja/shift.webp" width="1519" height="702" loading="lazy" alt="おにぎり屋で注文の数を答える画面"></div><h3>お客さんの注文に答える</h3><p>10問中8問正解で合格。わからないときは「教えて！」で、絵を使った説明が見られます。</p></li>
+      <li class="reveal"><div class="shot"><img src="img/ja/pass.webp" width="1519" height="702" loading="lazy" alt="合格してバイト代をもらう画面"></div><h3>バイト代で町を楽しむ</h3><p>もらったコインで道具を買ったり、町をかざったり。合格すると次のお店がひらき、最後は空港へ。</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="safe" class="panel peach">
   <div class="wrap">
     <h2>安心ポイント</h2>
     <p class="sub">お子さんがひとりで遊んでも安心できるように作っています。</p>
@@ -212,8 +236,7 @@
   </div>
 </section>
 
-<!-- 料金 -->
-<section id="price" class="alt">
+<section id="price" class="panel cream">
   <div class="wrap">
     <h2>料金</h2>
     <p class="sub">まずは無料で遊んでみて、気に入ったら完全版へ。</p>
@@ -243,8 +266,7 @@
   </div>
 </section>
 
-<!-- よくある質問 -->
-<section id="faq">
+<section id="faq" class="panel">
   <div class="wrap">
     <h2>よくある質問</h2>
     <div class="faq">
@@ -272,8 +294,18 @@
   </div>
 </section>
 
-<!-- お問い合わせ -->
-<section id="support" class="alt">
+<section class="finale">
+  <div class="wrap">
+    <div class="jumpers" aria-hidden="true">
+      <img src="lp/chars/granny_happy.webp" alt="" loading="lazy"><img src="lp/chars/hen_happy.webp" alt="" loading="lazy"><img src="lp/chars/owl_happy.webp" alt="" loading="lazy"><img src="lp/chars/cow_happy.webp" alt="" loading="lazy"><img src="lp/chars/seagull_happy.webp" alt="" loading="lazy">
+    </div>
+    <h2>さあ、町へバイトに出かけよう！</h2>
+    <p>4つのお店は無料。まずは遊んでみてください。</p>
+    <a class="btn big" href="https://apps.apple.com/app/id6820797295">App Store で無料ダウンロード</a>
+  </div>
+</section>
+
+<section id="support" class="panel cream">
   <div class="wrap support">
     <h2>お問い合わせ</h2>
     <p>ご意見・不具合のご連絡は、下のメールアドレスまでお送りください。お使いの端末（iPhone・iPad・Mac）と、どの画面で何が起きたかを書いていただけると助かります。</p>
@@ -296,18 +328,6 @@
   </div>
 </footer>
 <div class="sticky-cta"><a class="btn" href="https://apps.apple.com/app/id6820797295">App Store で無料ダウンロード</a></div>
-<script>
-(function () {
-  var v = document.getElementById('pv'), b = document.getElementById('pv-sound');
-  if (!v || !b) return;
-  b.addEventListener('click', function () {
-    v.muted = !v.muted;
-    if (!v.muted) { v.currentTime = 0; v.play(); }
-    b.setAttribute('aria-pressed', String(!v.muted));
-    b.textContent = v.muted ? '🔇 音を出す' : '🔊 ミュート';
-    b.setAttribute('aria-label', v.muted ? '動画の音を出す' : '動画の音を消す');
-  });
-})();
-</script>
+<script src="lp/main.js" defer></script>
 </body>
 </html>
