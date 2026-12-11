@@ -172,6 +172,7 @@ h3 { font-weight: 800; }
 /* street：ゲームの町の通り（新しい地図の絵）。奥の山や町はゆっくり動く */
 .street { overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; outline: none; --z: 1; margin-top: 10px; }
 .street::-webkit-scrollbar { display: none; }
+@media (hover: hover) and (pointer: fine) { .street { cursor: grab; } .street.dragging { cursor: grabbing; user-select: none; } }
 @media (max-width: 700px) { .street { --z: .72; } }
 .road { position: relative; width: 4320px; height: 460px; zoom: var(--z); overflow: hidden; }
 .road img { position: absolute; max-width: none; }
