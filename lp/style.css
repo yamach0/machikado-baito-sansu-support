@@ -202,6 +202,7 @@ h3 { font-weight: 800; }
 .steps li:nth-child(even) { transition-delay: .1s; }
 .shot { background: #2f2a27; border-radius: 16px; padding: 5px; }
 .shot img { border-radius: 12px; width: 100%; aspect-ratio: 2532 / 1170; object-fit: cover; object-position: top; }
+.shot img[src*="/town."] { aspect-ratio: 760 / 832; }
 .steps h3 { margin: 12px 4px 2px; font-size: 1.15rem; }
 .steps h3::before { counter-increment: s; content: counter(s); display: inline-grid; place-items: center; width: 30px; height: 30px; margin-right: 8px;
   border-radius: 50%; background: var(--orange); color: #fff; font-size: 1rem; }
