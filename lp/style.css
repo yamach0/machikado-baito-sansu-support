@@ -276,6 +276,7 @@ footer a { color: var(--muted); }
 @media (max-width: 600px) { .hero .store { display: none; } .hero h1 img { width: min(300px, 80%); } .hero { padding-top: 20px; } }
 .bubble > span, .bubble { text-wrap: balance; }
 .lead:lang(ja) { font-size: clamp(1.6rem, 4.6vw, 2.5rem); }
-.store.gplay img { height: 72px; width: auto; margin: -11px -10px; }
-.store-row .store.gplay { margin-left: 22px; }
-@media (max-width: 600px) { .hero .store.gplay { display: inline-block; } }
+.badges { display: inline-flex; flex-wrap: nowrap; align-items: center; gap: 12px; }
+.store.gplay { width: 167px; height: 50px; overflow: hidden; }
+.store.gplay img { height: 74px; width: auto; margin: -12px 0 0 -12px; }
+@media (max-width: 600px) { .hero .store.gplay { display: inline-block; } .hero .badges { gap: 0; } }
