@@ -277,4 +277,8 @@ footer a { color: var(--muted); }
 .bubble > span, .bubble { text-wrap: balance; }
 .lead:lang(ja) { font-size: clamp(1.6rem, 4.6vw, 2.5rem); }
 .badges { display: inline-flex; flex-wrap: nowrap; align-items: center; gap: 12px; }
-@media (max-width: 600px) { .hero .store.gplay { display: inline-block; } .hero .badges { gap: 0; } }
+.free-dl { margin: 0 0 8px; font-weight: 800; color: #3f6e2a; animation: rise .7s .3s both; }
+.badges.lg { gap: 14px; }
+.badges.lg .store img { height: 60px; width: auto; }
+@media (max-width: 600px) { .hero .store, .hero .store.gplay { display: inline-block; } .badges.lg { gap: 10px; } .badges.lg .store img { height: 50px; } }
+.cta.center { justify-content: center; margin-top: 18px; }
