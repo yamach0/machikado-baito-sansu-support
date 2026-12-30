@@ -277,6 +277,4 @@ footer a { color: var(--muted); }
 .bubble > span, .bubble { text-wrap: balance; }
 .lead:lang(ja) { font-size: clamp(1.6rem, 4.6vw, 2.5rem); }
 .badges { display: inline-flex; flex-wrap: nowrap; align-items: center; gap: 12px; }
-.store.gplay { width: 167px; height: 50px; overflow: hidden; }
-.store.gplay img { height: 74px; width: auto; margin: -12px 0 0 -12px; }
 @media (max-width: 600px) { .hero .store.gplay { display: inline-block; } .hero .badges { gap: 0; } }
