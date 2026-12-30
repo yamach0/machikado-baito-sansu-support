@@ -150,3 +150,11 @@
     new IntersectionObserver(function (es) { sticky.classList.toggle('show', !es[0].isIntersecting); }).observe(hero);
   } else if (sticky) sticky.classList.add('show');
 })();
+
+// Android の端末では、大きなダウンロードボタンを Google Play に向ける
+if (/Android/i.test(navigator.userAgent)) {
+  document.querySelectorAll('a[data-gplay]').forEach(function (a) {
+    a.href = a.getAttribute('data-gplay');
+    a.textContent = a.getAttribute('data-gplay-text');
+  });
+}
